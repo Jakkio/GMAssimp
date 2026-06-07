@@ -166,7 +166,7 @@ function aiMaterial() constructor {
 				
 				// PBR material support
 				case "$mat.useColorMap":
-					use_color_map = ASSIMP_GetMaterialUseColorMap();
+					use_color_map = ASSIMP_GetMaterialUseColorMap() == true;
 					break;
 				
 				// Metallic/Roughness Workflow
@@ -176,13 +176,13 @@ function aiMaterial() constructor {
 												ASSIMP_GetMaterialBaseColorB() );
 					break;
 				case "$mat.useMetallicMap":
-					use_metallic_map = ASSIMP_GetMaterialUseMetallicMap();
+					use_metallic_map = ASSIMP_GetMaterialUseMetallicMap() == true;
 					break;
 				case "$mat.metallicFactor":
 					metallic_factor = ASSIMP_GetMaterialMetallicFactor();
 					break;
 				case "$mat.useRoughnessMap":
-					use_roughness_map = ASSIMP_GetMaterialUseRoughnessMap();
+					use_roughness_map = ASSIMP_GetMaterialUseRoughnessMap() == true;
 					break;
 				case "$mat.roughnessFactor":
 					roughness_factor = ASSIMP_GetMaterialRoughnessFactor();
@@ -243,7 +243,7 @@ function aiMaterial() constructor {
 					emissive_intensity = ASSIMP_GetMaterialEmissiveIntensity();
 					break;
 				case "$mat.useAOMap":
-					use_ao_map = ASSIMP_GetMaterialUseAOMap();
+					use_ao_map = ASSIMP_GetMaterialUseAOMap() == true;
 					break;
 					
 				// Anisotropy

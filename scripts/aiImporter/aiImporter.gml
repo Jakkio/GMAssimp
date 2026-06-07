@@ -51,22 +51,27 @@ function aiImporter() constructor {
 		return _extension_list;
 	}
 	
+	/// Use one of the AI_CONFIG_### macro for property name
 	static SetPropertyBool = function(_szName, value) {
 		_properties_bool[$ _szName] = value;
 	}
 	
+	/// Use one of the AI_CONFIG_### macro for property name
 	static SetPropertyInteger = function(_szName, value) {
 		_properties_integer[$ _szName] = value;
 	}
 	
+	/// Use one of the AI_CONFIG_### macro for property name
 	static SetPropertyFloat = function(_szName, value) {
 		_properties_float[$ _szName] = value;
 	}
 	
+	/// Use one of the AI_CONFIG_### macro for property name
 	static SetPropertyString = function(_szName, value) {
 		_properties_string[$ _szName] = value;
 	}
 	
+	/// Use one of the AI_CONFIG_### macro for property name
 	static SetPropertyMatrix = function(_szName, value) {
 		_properties_matrix[$ _szName] = value;
 	}
