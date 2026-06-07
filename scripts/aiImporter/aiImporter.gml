@@ -71,6 +71,11 @@ function aiImporter() constructor {
 		_properties_matrix[$ _szName] = value;
 	}
 	
+	
+	/**
+	 * Reads a file and returns the loaded scene
+	 * @returns	{Struct.aiScene}
+	 */
 	static ReadFile = function(_pFile, _pFlags) {
 		
 		if (_dll_working) {
@@ -109,5 +114,6 @@ function aiImporter() constructor {
 		} else {
 			mErrorString = "DLL not working";
 		}
+		return undefined;
 	}
 }

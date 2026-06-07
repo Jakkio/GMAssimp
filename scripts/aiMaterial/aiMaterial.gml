@@ -10,115 +10,57 @@ function aiMaterial() constructor {
 	/// @ignore
 	static __read_bound = function() {
 		
-		//Textures arrays preparation;
-		
-		///Fake function just to force feather recognize the right type
-		///@returns {Array<Struct.aiTextureProperty>}
-		var _feather_force = function() {return []}
-		texture_none =						_feather_force();
-		texture_diffuse =					_feather_force();
-		texture_specular =					_feather_force();
-		texture_ambient =					_feather_force();
-		texture_emissive =					_feather_force();
-		texture_height =					_feather_force();
-		texture_normals =					_feather_force();
-		texture_shininess =					_feather_force();
-		texture_opacity =					_feather_force();
-		texture_displacement =				_feather_force();
-		texture_lightmap =					_feather_force();
-		texture_reflection =				_feather_force();
-		texture_base_color =				_feather_force();
-		texture_normal_camera =				_feather_force();
-		texture_emission_color =			_feather_force();
-		texture_metalness =					_feather_force();
-		texture_diffuse_roughness =			_feather_force();
-		texture_ambient_occlusion =			_feather_force();
-		texture_unknown =					_feather_force();
-		texture_sheen =						_feather_force();
-		texture_clearcoat =					_feather_force();
-		texture_transmission =				_feather_force();
-		texture_maya_base =					_feather_force();
-		texture_maya_specular =				_feather_force();
-		texture_maya_specular_color =		_feather_force();
-		texture_maya_specular_roughness =	_feather_force();
-		texture_anisotropy =				_feather_force();
-		texture_gltf_metallic_roughness =	_feather_force();
 		
 		/// @ignore
 		var _get_texture_property = function(_tex_type, _i) {
-			var _tex_array = [];
+			
+			var _property_from_array = function(_tex_array, _j) {
+				// Fill array with new needed texture properties
+				var _len = array_length(_tex_array);
+				for (var _t = _len; _t <= _j; _t++) {
+					_tex_array[_t] = new aiTextureProperty();
+				}
+				//Returns texure property
+				return _tex_array[_j];
+			}
 			
 			switch (_tex_type) {
-				case aiTextureType.NONE:					_tex_array = texture_none					; break;
-				case aiTextureType.DIFFUSE:					_tex_array = texture_diffuse				; break;
-				case aiTextureType.SPECULAR:				_tex_array = texture_specular				; break;
-				case aiTextureType.AMBIENT:					_tex_array = texture_ambient				; break;
-				case aiTextureType.EMISSIVE:				_tex_array = texture_emissive				; break;
-				case aiTextureType.HEIGHT:					_tex_array = texture_height					; break;
-				case aiTextureType.NORMALS:					_tex_array = texture_normals				; break;
-				case aiTextureType.SHININESS:				_tex_array = texture_shininess				; break;
-				case aiTextureType.OPACITY:					_tex_array = texture_opacity				; break;
-				case aiTextureType.DISPLACEMENT:			_tex_array = texture_displacement			; break;
-				case aiTextureType.LIGHTMAP:				_tex_array = texture_lightmap				; break;
-				case aiTextureType.REFLECTION:				_tex_array = texture_reflection				; break;
-				case aiTextureType.BASE_COLOR:				_tex_array = texture_base_color				; break;
-				case aiTextureType.NORMAL_CAMERA:			_tex_array = texture_normal_camera			; break;
-				case aiTextureType.EMISSION_COLOR:			_tex_array = texture_emission_color			; break;
-				case aiTextureType.METALNESS:				_tex_array = texture_metalness				; break;
-				case aiTextureType.DIFFUSE_ROUGHNESS:		_tex_array = texture_diffuse_roughness		; break;
-				case aiTextureType.AMBIENT_OCCLUSION:		_tex_array = texture_ambient_occlusion		; break;
-				case aiTextureType.UNKNOWN:					_tex_array = texture_unknown				; break;
-				case aiTextureType.SHEEN:					_tex_array = texture_sheen					; break;
-				case aiTextureType.CLEARCOAT:				_tex_array = texture_clearcoat				; break;
-				case aiTextureType.TRANSMISSION:			_tex_array = texture_transmission			; break;
-				case aiTextureType.MAYA_BASE:				_tex_array = texture_maya_base				; break;
-				case aiTextureType.MAYA_SPECULAR:			_tex_array = texture_maya_specular			; break;
-				case aiTextureType.MAYA_SPECULAR_COLOR:		_tex_array = texture_maya_specular_color	; break;
-				case aiTextureType.MAYA_SPECULAR_ROUGHNESS:	_tex_array = texture_maya_specular_roughness; break;
-				case aiTextureType.ANISOTROPY:				_tex_array = texture_anisotropy				; break;
-				case aiTextureType.GLTF_METALLIC_ROUGHNESS:	_tex_array = texture_gltf_metallic_roughness; break;
+				// Legacy
+				case aiTextureType.NONE:					if (!struct_exists(self, "texture_none"))			{texture_none = [];			};	return _property_from_array(texture_none, _i);
+				case aiTextureType.DIFFUSE:					if (!struct_exists(self, "texture_diffuse"))		{texture_diffuse = [];		};	return _property_from_array(texture_diffuse, _i);
+				case aiTextureType.SPECULAR:				if (!struct_exists(self, "texture_specular"))		{texture_specular = [];		};	return _property_from_array(texture_specular, _i);
+				case aiTextureType.AMBIENT:					if (!struct_exists(self, "texture_ambient"))		{texture_ambient = [];		};	return _property_from_array(texture_ambient, _i);
+				case aiTextureType.EMISSIVE:				if (!struct_exists(self, "texture_emissive"))		{texture_emissive = [];		};	return _property_from_array(texture_emissive, _i);
+				case aiTextureType.HEIGHT:					if (!struct_exists(self, "texture_height"))			{texture_height = [];		};	return _property_from_array(texture_height, _i);
+				case aiTextureType.NORMALS:					if (!struct_exists(self, "texture_normals"))		{texture_normals = [];		};	return _property_from_array(texture_normals, _i);
+				case aiTextureType.SHININESS:				if (!struct_exists(self, "texture_shininess"))		{texture_shininess = [];	};	return _property_from_array(texture_shininess, _i);
+				case aiTextureType.OPACITY:					if (!struct_exists(self, "texture_opacity"))		{texture_opacity = [];		};	return _property_from_array(texture_opacity, _i);
+				case aiTextureType.DISPLACEMENT:			if (!struct_exists(self, "texture_displacement"))	{texture_displacement = [];	};	return _property_from_array(texture_displacement, _i);
+				case aiTextureType.LIGHTMAP:				if (!struct_exists(self, "texture_lightmap"))		{texture_lightmap = [];		};	return _property_from_array(texture_lightmap, _i);
+				case aiTextureType.REFLECTION:				if (!struct_exists(self, "texture_reflection"))		{texture_reflection = [];	};	return _property_from_array(texture_reflection, _i);
+				case aiTextureType.UNKNOWN:					if (!struct_exists(self, "texture_unknown"))		{texture_unknown = [];		};	return _property_from_array(texture_unknown, _i);
+				// PBR
+				case aiTextureType.BASE_COLOR:				if (!struct_exists(self, "texture_base_color"))					{texture_base_color = new aiTextureProperty()};					return texture_base_color;
+				case aiTextureType.NORMAL_CAMERA:			if (!struct_exists(self, "texture_normal_camera"))				{texture_normal_camera = new aiTextureProperty()};				return texture_normal_camera;
+				case aiTextureType.EMISSION_COLOR:			if (!struct_exists(self, "texture_emission_color"))				{texture_emission_color = new aiTextureProperty()};				return texture_emission_color;
+				case aiTextureType.METALNESS:				if (!struct_exists(self, "texture_metalness"))					{texture_metalness = new aiTextureProperty()};					return texture_metalness;
+				case aiTextureType.DIFFUSE_ROUGHNESS:		if (!struct_exists(self, "texture_diffuse_roughness"))			{texture_diffuse_roughness = new aiTextureProperty()};			return texture_diffuse_roughness;
+				case aiTextureType.AMBIENT_OCCLUSION:		if (!struct_exists(self, "texture_ambient_occlusion"))			{texture_ambient_occlusion = new aiTextureProperty()};			return texture_ambient_occlusion;
+				case aiTextureType.SHEEN:					if (!struct_exists(self, "texture_sheen"))						{texture_sheen = new aiTextureProperty()};						return texture_sheen;
+				case aiTextureType.CLEARCOAT:				if (!struct_exists(self, "texture_clearcoat"))					{texture_clearcoat = new aiTextureProperty()};					return texture_clearcoat;
+				case aiTextureType.TRANSMISSION:			if (!struct_exists(self, "texture_transmission"))				{texture_transmission = new aiTextureProperty()};				return texture_transmission;
+				case aiTextureType.MAYA_BASE:				if (!struct_exists(self, "texture_maya_base"))					{texture_maya_base = new aiTextureProperty()};					return texture_maya_base;
+				case aiTextureType.MAYA_SPECULAR:			if (!struct_exists(self, "texture_maya_specular"))				{texture_maya_specular = new aiTextureProperty()};				return texture_maya_specular;
+				case aiTextureType.MAYA_SPECULAR_COLOR:		if (!struct_exists(self, "texture_maya_specular_color"))		{texture_maya_specular_color = new aiTextureProperty()};		return texture_maya_specular_color;
+				case aiTextureType.MAYA_SPECULAR_ROUGHNESS:	if (!struct_exists(self, "texture_maya_specular_roughness"))	{texture_maya_specular_roughness = new aiTextureProperty()};	return texture_maya_specular_roughness;
+				case aiTextureType.ANISOTROPY:				if (!struct_exists(self, "texture_anisotropy"))					{texture_anisotropy = new aiTextureProperty()};					return texture_anisotropy;
+				case aiTextureType.GLTF_METALLIC_ROUGHNESS:	if (!struct_exists(self, "texture_gltf_metallic_roughness"))	{texture_gltf_metallic_roughness = new aiTextureProperty()};	return texture_gltf_metallic_roughness;
+				//Void property to avoid errors
+				default: return new aiTextureProperty();
 			}
-			
-			// Fill array with new needed texture properties
-			var _len = array_length(_tex_array);
-			for (var _t = _len; _t <= _i; _t++) {
-				_tex_array[_t] = new aiTextureProperty();
-			}
-			//Returns texure property
-			return _tex_array[_i];
 		}
 		
 		#endregion
-		
-		
-		name = undefined;
-		twosided = undefined;
-		shading_model = undefined;
-		enable_wireframe = undefined;
-		blend_func = undefined;
-		opacity = undefined;
-		transparency_factor = undefined;
-		bump_scaling = undefined;
-		shininess = undefined;
-		reflectivity = undefined;
-		shininess_strength = undefined;
-		refracti = undefined;
-		color_diffuse = undefined;
-		color_ambient = undefined;
-		color_specular = undefined;
-		color_emissive = undefined;
-		color_transparent = undefined;
-		color_reflective = undefined;
-		global_background_image = undefined;
-		global_shader_language = undefined;
-		shader_vertex = undefined;
-		shader_fragment = undefined;
-		shader_geo = undefined;
-		shader_tessellation = undefined;
-		shader_primitive = undefined;
-		shader_compute = undefined;
-		use_color_map = undefined;
-		base_color = undefined;
 		
 		
 		
@@ -131,7 +73,7 @@ function aiMaterial() constructor {
 			var _texture_property;
 			
 			switch (_prop_name) {
-				case "$mat.name":
+				case "?mat.name":
 					name = ASSIMP_GetMaterialName();	//String
 					break;
 				case "$mat.twosided":
@@ -222,15 +164,99 @@ function aiMaterial() constructor {
 					shader_compute = ASSIMP_GetMaterialShaderCompute();
 					break;
 				
-				//// PBR material support
-				//case "$mat.useColorMap":
-				//	use_color_map = ASSIMP_GetMaterialUseColorMap();
-				//	break;
+				// PBR material support
+				case "$mat.useColorMap":
+					use_color_map = ASSIMP_GetMaterialUseColorMap();
+					break;
 				
-				//// Metallic/Roughness Workflow
-				//case "$clr.base":
-				//	base_color = ASSIMP_GetMaterialBaseColor();
-				//	break;
+				// Metallic/Roughness Workflow
+				case "$clr.base":
+					base_color = new aiColor3D(	ASSIMP_GetMaterialBaseColorR(),
+												ASSIMP_GetMaterialBaseColorG(),
+												ASSIMP_GetMaterialBaseColorB() );
+					break;
+				case "$mat.useMetallicMap":
+					use_metallic_map = ASSIMP_GetMaterialUseMetallicMap();
+					break;
+				case "$mat.metallicFactor":
+					metallic_factor = ASSIMP_GetMaterialMetallicFactor();
+					break;
+				case "$mat.useRoughnessMap":
+					use_roughness_map = ASSIMP_GetMaterialUseRoughnessMap();
+					break;
+				case "$mat.roughnessFactor":
+					roughness_factor = ASSIMP_GetMaterialRoughnessFactor();
+					break;
+				case "$mat.anisotropyFactor":
+					anisotropy_factor = ASSIMP_GetMaterialAnisotropyFactor();
+					break;
+					
+				// Specular/Glossiness Workflow
+				case "$mat.specularFactor":
+					specular_factor = ASSIMP_GetMaterialSpecularFactor();
+					break;
+				case "$mat.glossinessFactor":
+					glossiness_factor = ASSIMP_GetMaterialGlossinessFactor();
+					break;
+					
+				// Sheen
+				case "$clr.sheen.factor":
+					sheen_color_factor = new aiColor3D(	ASSIMP_GetMaterialSheenColorFactorR(),
+														ASSIMP_GetMaterialSheenColorFactorG(),
+														ASSIMP_GetMaterialSheenColorFactorB() );
+					break;
+				case "$mat.sheen.roughnessFactor":
+					sheen_roughness_factor = ASSIMP_GetMaterialSheenRoughnessFactor();
+					break;
+					
+				// Clearcoat
+				case "$mat.clearcoat.factor":
+					clearcoat_factor = ASSIMP_GetMaterialClearcoatFactor();
+					break;
+				case "$mat.clearcoat.roughnessFactor":
+					clearcoat_roughness_factor = ASSIMP_GetMaterialClearcoatRoughnessFactor();
+					break;
+					
+				// Transmission
+				case "$mat.transmission.factor":
+					transmission_factor = ASSIMP_GetMaterialTransmissionFactor();
+					break;
+					
+				// Volume
+				case "$mat.volume.thicknessFactor":
+					volume_thickness_factor = ASSIMP_GetMaterialVolumeThicknessFactor();
+					break;
+				case "$mat.volume.attenuationDistance":
+					volume_attenuation_distance = ASSIMP_GetMaterialVolumeAttenuationDistance();
+					break;
+				case "$mat.volume.attenuationColor":
+					volume_attenuation_color = new aiColor3D(	ASSIMP_GetMaterialVolumeAttenuationColorR(),
+																ASSIMP_GetMaterialVolumeAttenuationColorG(),
+																ASSIMP_GetMaterialVolumeAttenuationColorB() );
+					break;
+					
+				// Emissive
+				case "$mat.useEmissiveMap":
+					use_emissive_map = ASSIMP_GetMaterialUseEmissiveMap();
+					break;
+				case "$mat.emissiveIntensity":
+					emissive_intensity = ASSIMP_GetMaterialEmissiveIntensity();
+					break;
+				case "$mat.useAOMap":
+					use_ao_map = ASSIMP_GetMaterialUseAOMap();
+					break;
+					
+				// Anisotropy
+				case "$mat.anisotropyRotation":
+					ansiotropy_rotation = ASSIMP_GetMaterialAnisotropyRotation();
+					break;
+					
+					
+					
+					
+					
+					
+					
 				#region Texture properties
 				
 				case "$tex.file":
@@ -267,7 +293,6 @@ function aiMaterial() constructor {
 					break;
 				case "$tex.mapaxis":
 					_texture_property = _get_texture_property(_prop_tex_type, _prop_tex_index);
-					_texture_property = _get_texture_property(_prop_tex_type, _prop_tex_index);
 					_texture_property.mapping_axis = new aiVector3D(ASSIMP_GetMaterialTextureMapAxisX(_prop_tex_type, _i),
 																	ASSIMP_GetMaterialTextureMapAxisY(_prop_tex_type, _i),
 																	ASSIMP_GetMaterialTextureMapAxisZ(_prop_tex_type, _i) );
@@ -291,9 +316,6 @@ function aiMaterial() constructor {
 			}
 		}
 		
-		
-		show_debug_message(json_stringify(self, true))
-		show_message(self)
 		
 	}
 		

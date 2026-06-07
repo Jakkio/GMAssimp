@@ -1975,6 +1975,63 @@ namespace Material
 			return value;
 #endif
 		}
+
+		export double GetMaterialTextureUVTransformTranslationX(double t, double n)
+		{
+			if (!act_material) { return 0; }
+			uint ai_t = t;
+
+			aiUVTransform transform;
+			act_material->Get(AI_MATKEY_UVTRANSFORM((uint)ai_t, (uint)n), transform);
+
+			return transform.mTranslation.x;
+		}
+
+		export double GetMaterialTextureUVTransformTranslationY(double t, double n)
+		{
+			if (!act_material) { return 0; }
+			uint ai_t = t;
+
+			aiUVTransform transform;
+			act_material->Get(AI_MATKEY_UVTRANSFORM((uint)ai_t, (uint)n), transform);
+
+			return transform.mTranslation.y;
+		}
+
+		export double GetMaterialTextureUVTransformRotation(double t, double n)
+		{
+			if (!act_material) { return 0; }
+			uint ai_t = t;
+
+			aiUVTransform transform;
+			act_material->Get(AI_MATKEY_UVTRANSFORM((uint)ai_t, (uint)n), transform);
+
+			return transform.mRotation;
+		}
+
+		export double GetMaterialTextureUVTransformScalingX(double t, double n)
+		{
+			if (!act_material) { return 0; }
+			uint ai_t = t;
+
+			aiUVTransform transform;
+			act_material->Get(AI_MATKEY_UVTRANSFORM((uint)ai_t, (uint)n), transform);
+
+			return transform.mScaling.x;
+		}
+
+		export double GetMaterialTextureUVTransformScalingY(double t, double n)
+		{
+			if (!act_material) { return 0; }
+			uint ai_t = t;
+
+			aiUVTransform transform;
+			act_material->Get(AI_MATKEY_UVTRANSFORM((uint)ai_t, (uint)n), transform);
+
+			return transform.mScaling.y;
+		}
+
+
 	}
 
 	namespace Data
@@ -2152,6 +2209,30 @@ namespace Material
 			return col.b;
 		}
 
+		export double GetMaterialReflectiveColorR()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_COLOR_REFLECTIVE, col);
+			return col.r;
+		}
+
+		export double GetMaterialReflectiveColorG()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_COLOR_REFLECTIVE, col);
+			return col.g;
+		}
+
+		export double GetMaterialReflectiveColorB()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_COLOR_REFLECTIVE, col);
+			return col.b;
+		}
+
 		export double GetMaterialOpacity()
 		{
 			if (!act_material) { return 0; }
@@ -2160,11 +2241,35 @@ namespace Material
 			return value;
 		}
 
+		export double GetMaterialTransparencyFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_TRANSPARENCYFACTOR, value);
+			return value;
+		}
+
+		export double GetMaterialBumpScaling()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_BUMPSCALING, value);
+			return value;
+		}
+
 		export double GetMaterialShininess()
 		{
 			if (!act_material) { return 0; }
 			float value;
 			act_material->Get(AI_MATKEY_SHININESS, value);
+			return value;
+		}
+
+		export double GetMaterialReflectivity()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_REFLECTIVITY, value);
 			return value;
 		}
 
@@ -2182,6 +2287,323 @@ namespace Material
 			float value;
 			act_material->Get(AI_MATKEY_REFRACTI, value);
 			return value;
+		}
+
+		export const char* GetMaterialGlobalBackgroundImage()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_GLOBAL_BACKGROUND_IMAGE, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialGlobalShaderLanguage()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_GLOBAL_SHADERLANG, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderVertex()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_VERTEX, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderFragment()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_FRAGMENT, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderGeo()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_GEO, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderTessellation()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_TESSELATION, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderPrimitive()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_PRIMITIVE, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const char* GetMaterialShaderCompute()
+		{
+			if (!act_material) { return ""; }
+			ret_aistring = "";
+			act_material->Get(AI_MATKEY_SHADER_COMPUTE, ret_aistring);
+			return (char*)ret_aistring.C_Str();
+		}
+
+		export const double GetMaterialUseColorMap()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_USE_COLOR_MAP, value);
+			return value;
+		}
+
+		export const double GetMaterialBaseColorR()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_BASE_COLOR, col);
+			return col.r;
+		}
+
+		export const double GetMaterialBaseColorG()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_BASE_COLOR, col);
+			return col.g;
+		}
+
+		export const double GetMaterialBaseColorB()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_BASE_COLOR, col);
+			return col.b;
+		}
+
+		export const double GetMaterialUseMetallicMap()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_USE_METALLIC_MAP, value);
+			return value;
+		}
+
+		export const double GetMaterialMetallicFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_METALLIC_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialUseRoughnessMap()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_USE_ROUGHNESS_MAP, value);
+			return value;
+		}
+
+		export const double GetMaterialRoughnessFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_ROUGHNESS_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialAnisotropyFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_ANISOTROPY_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialSpecularFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_SPECULAR_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialGlossinessFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_GLOSSINESS_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialSheenColorFactorR()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_SHEEN_COLOR_FACTOR, col);
+			return col.r;
+		}
+
+		export const double GetMaterialSheenColorFactorG()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_SHEEN_COLOR_FACTOR, col);
+			return col.g;
+		}
+
+		export const double GetMaterialSheenColorFactorB()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_SHEEN_COLOR_FACTOR, col);
+			return col.b;
+		}
+
+		export const double GetMaterialSheenRoughnessFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_SHEEN_ROUGHNESS_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialClearcoatFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_CLEARCOAT_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialClearcoatRoughnessFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_CLEARCOAT_ROUGHNESS_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialTransmissionFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_TRANSMISSION_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialVolumeThicknessFactor()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_VOLUME_THICKNESS_FACTOR, value);
+			return value;
+		}
+
+		export const double GetMaterialVolumeAttenuationDistance()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_VOLUME_ATTENUATION_DISTANCE, value);
+			return value;
+		}
+
+		export const double GetMaterialVolumeAttenuationColorR()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_VOLUME_ATTENUATION_COLOR, col);
+			return col.r;
+		}
+
+		export const double GetMaterialVolumeAttenuationColorB()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_VOLUME_ATTENUATION_COLOR, col);
+			return col.b;
+		}
+
+		export const double GetMaterialVolumeAttenuationColorG()
+		{
+			if (!act_material) { return 0; }
+			aiColor3D col;
+			act_material->Get(AI_MATKEY_VOLUME_ATTENUATION_COLOR, col);
+			return col.g;
+		}
+
+		export const double GetMaterialUseEmissiveMap()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_USE_EMISSIVE_MAP, value);
+			return value;
+		}
+
+		export const double GetMaterialEmissiveIntensity()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_EMISSIVE_INTENSITY, value);
+			return value;
+		}
+
+		export const double GetMaterialUseAOMap()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_USE_AO_MAP, value);
+			return value;
+		}
+
+		export const double GetMaterialAnisotropyRotation()
+		{
+			if (!act_material) { return 0; }
+			float value;
+			act_material->Get(AI_MATKEY_ANISOTROPY_ROTATION, value);
+			return value;
+		}
+
+
+
+
+		export double GetMaterialTextureCount(double type)
+		{
+			if (!act_material) { return 0; }
+			if (type < 0 || type > AI_TEXTURE_TYPE_MAX) { return 0; }
+			return act_material->GetTextureCount((aiTextureType) type);
+		}
+
+		export double GetMaterialPropertyNum()
+		{
+			if (!act_material) { return 0; }
+			return act_material->mNumProperties;
+		}
+
+		export const char* GetMaterialPropertyName(double idx)
+		{
+			if (!act_material) { return ""; }
+			if (idx < 0 || idx >= act_material->mNumProperties) { return ""; }
+			return act_material->mProperties[(uint)idx]->mKey.C_Str();
+		}
+
+		export double GetMaterialPropertyTextureType(double idx)
+		{
+			if (!act_material) { return aiTextureType_NONE; }
+			if (idx < 0 || idx >= act_material->mNumProperties) { return aiTextureType_NONE; }
+			return act_material->mProperties[(uint)idx]->mSemantic;
+		}
+
+		export double GetMaterialPropertyTextureIndex(double idx)
+		{
+			if (!act_material) { return -1; }
+			if (idx < 0 || idx >= act_material->mNumProperties) { return -1; }
+			return act_material->mProperties[(uint)idx]->mIndex;
 		}
 	}
 }
@@ -3327,12 +3749,14 @@ namespace Texture {
 
 			aiTexture* texture = act_scene->mTextures[(int)texture_id];
 			const unsigned char* data = (const unsigned char*) texture->pcData;
+			// Compressed data
 			if (texture->mHeight == 0) {
 				ret_string = Base64encoding::base64_encode(data, texture->mWidth);
 				return ret_string.c_str();
 			}
-			ret_string = Base64encoding::base64_encode(data, texture->mWidth * texture->mHeight * 4);
-			return ret_string.c_str();
+			// Raw data
+			//ret_string = Base64encoding::base64_encode(data, texture->mWidth * texture->mHeight * 4);
+			//return ret_string.c_str();
 		}
 		return "";
 	}

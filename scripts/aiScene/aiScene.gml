@@ -39,13 +39,8 @@ function aiScene() constructor {
 		
 		var _num_textures = ASSIMP_GetTexturesNum();
 		for (var _i = 0; _i < _num_textures; _i++) {
-			var _spr = -1;
-			// Avoid to load data from file if it's raw (maybe in the future)
-			if (ASSIMP_GetTextureHeight(0) == 0) {
-				var _embed_texture = "data:image/png;base64," + ASSIMP_GetTextureDataBase64(0);
-				_spr = sprite_add(_embed_texture, 1, false, false, 0, 0);
-			}
-			array_push(mTextures, _spr);
+			mTextures[_i] = new aiTexture();
+			mTextures[_i].__read_from_index(_i);
 		}
 		
 		ASSIMP_BindSceneNode();

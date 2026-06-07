@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"aiTexture",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"aiTexture",
+  "parent":{
+    "name":"Scene",
+    "path":"folders/Libraries/Assimp/Scene.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

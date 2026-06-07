@@ -1,6 +1,7 @@
 var _filename;
 //_filename = "OrientationTest.glb";
 _filename = "BoxTextured.glb";
+//_filename = "Box With Spaces/Box With Spaces.gltf";
 
 
 importer = new aiImporter();
@@ -13,4 +14,3 @@ scene = importer.ReadFile(	working_directory + "/" + _filename,
 							aiProcess.VALIDATE_DATA_STRUCTURE |
 							aiProcess.GEN_BOUNDING_BOXES
 							);
-

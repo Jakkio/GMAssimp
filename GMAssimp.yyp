@@ -21,13 +21,18 @@
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[
+    {"$GMIncludedFile":"","%Name":"Box With Spaces.bin","CopyToMask":-1,"filePath":"datafiles/Box With Spaces","name":"Box With Spaces.bin","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Box With Spaces.gltf","CopyToMask":-1,"filePath":"datafiles/Box With Spaces","name":"Box With Spaces.gltf","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"glTF Logo With Spaces.png","CopyToMask":-1,"filePath":"datafiles/Box With Spaces","name":"glTF Logo With Spaces.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Normal Map.png","CopyToMask":-1,"filePath":"datafiles/Box With Spaces","name":"Normal Map.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
+    {"$GMIncludedFile":"","%Name":"Roughness Metallic.png","CopyToMask":-1,"filePath":"datafiles/Box With Spaces","name":"Roughness Metallic.png","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"BoxTextured.glb","CopyToMask":-1,"filePath":"datafiles","name":"BoxTextured.glb","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
     {"$GMIncludedFile":"","%Name":"OrientationTest.glb","CopyToMask":-1,"filePath":"datafiles","name":"OrientationTest.glb","resourceType":"GMIncludedFile","resourceVersion":"2.0",},
   ],
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.1400.4.1020",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"GMAssimp",
   "resources":[
@@ -56,6 +61,7 @@
     {"id":{"name":"aiQuaternion","path":"scripts/aiQuaternion/aiQuaternion.yy",},},
     {"id":{"name":"aiQuatKey","path":"scripts/aiQuatKey/aiQuatKey.yy",},},
     {"id":{"name":"aiScene","path":"scripts/aiScene/aiScene.yy",},},
+    {"id":{"name":"aiTexture","path":"scripts/aiTexture/aiTexture.yy",},},
     {"id":{"name":"aiTextureProperty","path":"scripts/aiTextureProperty/aiTextureProperty.yy",},},
     {"id":{"name":"aiUVChannel","path":"scripts/aiUVChannel/aiUVChannel.yy",},},
     {"id":{"name":"aiUVTransform","path":"scripts/aiUVTransform/aiUVTransform.yy",},},
