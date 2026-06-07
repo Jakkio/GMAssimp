@@ -116,4 +116,34 @@ function aiImporter() constructor {
 		}
 		return undefined;
 	}
+	
+	
+	/**
+	 * Imports a scene exported from GM
+	 * @returns	{Struct.aiScene}
+	 */
+	static import_scene = function(filename) {
+		var _bfc = buffer_load(filename);
+		if (_bfc == -1) {
+			return undefined;	
+		}
+		var _bf = buffer_decompress(_bfc);
+		var _js_encoded = buffer_read(_bf, buffer_string);
+		buffer_delete(_bfc);
+		buffer_delete(_bf);
+		var _scene = json_parse(_js_encoded);
+		
+		//Re-enable static functions
+		static_set(_scene,static_get(aiScene));
+		
+		//embedded texture reload
+		var _num_textures = array_length(_scene.mTextures);
+		for (var _i = 0 ; _i < _num_textures; _i++) {
+			var _tex = _scene.mTextures[_i];
+			static_set(_tex,static_get(aiTexture));
+			if (_tex.mCompressedData != "") {
+				_tex.__load_compressed_data();
+			}
+		}
+	}
 }

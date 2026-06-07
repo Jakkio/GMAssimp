@@ -25,7 +25,7 @@ function aiAnimMesh() constructor {
 	mNormals = [];
 	mTangents = [];
 	mBitangents = [];
-	mColors = [];
+	mColorChannels = [];
 	mUVChannels = [];
 	
 	

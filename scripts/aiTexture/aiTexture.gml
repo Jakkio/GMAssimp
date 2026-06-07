@@ -16,6 +16,8 @@ function aiTexture() constructor {
 	mSprite = -1;
 	/** Texture pointer */
 	mTexture = undefined;
+	/** Texture data for re-loading in a second moment. Only valid when data is compressed */
+	mCompressedData = "";
 	
 	/// @ignore
 	static __read_from_index = function(idx) {
@@ -23,14 +25,19 @@ function aiTexture() constructor {
 		
 		// Compressed data import
 		if (ASSIMP_GetTextureHeight(idx) == 0) {
-			var _embed_texture = "data:image/png;base64," + ASSIMP_GetTextureDataBase64(idx);
-			mSprite = sprite_add(_embed_texture, 1, false, false, 0, 0);
-			mTexture = sprite_get_texture(mSprite, 0);
-			mWidth = sprite_get_width(mSprite);
-			mHeight = sprite_get_height(mSprite);
+			mCompressedData ="data:image/png;base64," + ASSIMP_GetTextureDataBase64(idx);
+			__load_compressed_data();
 		} else {
 			//Raw data reading (maybe in the future)
 			//var format = ASSIMP_GetTextureFormatHint(idx);
 		}
+	}
+	
+	/// @ignore
+	static __load_compressed_data = function() {
+			mSprite = sprite_add(mCompressedData, 1, false, false, 0, 0);
+			mTexture = sprite_get_texture(mSprite, 0);
+			mWidth = sprite_get_width(mSprite);
+			mHeight = sprite_get_height(mSprite);
 	}
 }

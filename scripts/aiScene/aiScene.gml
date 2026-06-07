@@ -88,4 +88,15 @@ function aiScene() constructor {
 		}
 	}
 	
+	//
+	static export = function(filename) {
+		var _js_encoded = json_stringify(self);
+		var _bf = buffer_create(string_byte_length(_js_encoded)+1, buffer_fixed, 1);
+		buffer_write(_bf, buffer_string, _js_encoded);
+		var _bfc = buffer_compress(_bf, 0, buffer_get_size(_bf));
+		buffer_save(_bfc, filename);
+		buffer_delete(_bfc);
+		buffer_delete(_bf);
+	}
+	
 }

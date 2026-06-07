@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"assimp_constants",
+  "%Name":"aiColorChannel",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"assimp_constants",
+  "name":"aiColorChannel",
   "parent":{
-    "name":"Extension",
-    "path":"folders/Libraries/Assimp/Extension.yy",
+    "name":"Mesh",
+    "path":"folders/Libraries/Assimp/Mesh.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

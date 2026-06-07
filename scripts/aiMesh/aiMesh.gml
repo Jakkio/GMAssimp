@@ -22,6 +22,20 @@ enum aiPrimitiveType
  * In addition there might be a series of bones, each of them addressing a number of vertices with a certain weight.
  */
 function aiMesh() constructor {
+	///Fake function just to force feather recognize the right type
+	
+	///@returns {Array<Struct.aiVector3D>}
+	var _feather_force_array_vec3 = function() {return []}
+	///@returns {Array<Struct.aiFace>}
+	var _feather_force_array_face = function() {return []}
+	///@returns {Array<Struct.aiBone>}
+	var _feather_force_array_bone = function() {return []}
+	///@returns {Array<Struct.aiAnimMesh>}
+	var _feather_force_array_animmesh = function() {return []}
+	///@returns {Array<Struct.aiUVChannel>}
+	var _feather_force_array_uvchannel = function() {return []}
+	///@returns {Array<Struct.aiColorChannel>}
+	var _feather_force_array_colorchannel = function() {return []}
 	
 	/** The name of the mesh. Meshes can be named, but this is not a requirement. */
 	mName = "";
@@ -36,31 +50,31 @@ function aiMesh() constructor {
 	mNumVertices = 0;
 	
 	/** Vertex positions. This array is always present in a mesh. */
-	mVertices = [];
+	mVertices = _feather_force_array_vec3();
 	
 	/** Vertex normals. The array contains normalized vectors, NULL if not present. */
-	mNormals = [];
+	mNormals = _feather_force_array_vec3();
 	
 	/** Vertex tangents. The tangent of a vertex points in the direction of the positive X texture axis. */
-	mTangents = [];
+	mTangents = _feather_force_array_vec3();
 	
 	/** Vertex bitangents. The bitangent of a vertex points in the direction of the positive Y texture axis. */
-	mBitangents = [];
+	mBitangents = _feather_force_array_vec3();
 	
 	/** Vertex color sets. A mesh may contain 0 to AI_MAX_NUMBER_OF_COLOR_SETS vertex colors per vertex. */
-	mColors = [];
+	mColorChannels = _feather_force_array_colorchannel();
 	
 	/** Vertex texture coords, also known as UV channels. A mesh may contain 0 to AI_MAX_NUMBER_OF_TEXTURECOORDS per vertex. */
-	mUVChannels = [];
+	mUVChannels = _feather_force_array_uvchannel();
 	
 	/** The faces the mesh is constructed from. Each face refers to a number of vertices by their indices. */
-	mFaces = [];
+	mFaces = _feather_force_array_face();
 	
 	/** The bones of this mesh. A bone consists of a name by which it can be found in the frame hierarchy and a set of vertex weights. */
-	mBones = [];
+	mBones = _feather_force_array_bone();
 	
 	/** The animation meshes attached to this mesh. */
-	mAnimMeshes = [];
+	mAnimMeshes = _feather_force_array_animmesh();
 	/**
 	 *  Method of morphing when anim-meshes are specified.
 	 *  @see aiMorphingMethod to learn more about the provided morphing targets.
@@ -68,66 +82,9 @@ function aiMesh() constructor {
 	mMethod = aiMorphingMethod.UNKNOWN;
 	mAABB = new aiAABB();
 	
-	/**
-	 * Returns the number of color channels in this mesh.
-	 * @return {Real} The number of color channels
-	 */
-	static GetNumColorChannels = function() {
-		return array_length(mColors);
-	}
-	
-	/**
-	 * Returns the number of UV channels in this mesh.
-	 * @return {Real} The number of UV channels
-	 */
-	static GetNumUVChannels = function() {
-		return array_length(mUVChannels);
-	}
-	
-	/**
-	 * Checks whether the mesh contains bones.
-	 * @return {Bool} True if the mesh has bones, false otherwise
-	 */
-	static HasBones = function() {
-		return array_length(mNumBones) > 0;
-	}
-	
-	/**
-	 * Checks whether the mesh contains faces.
-	 * @return {Bool} True if the mesh has faces, false otherwise
-	 */
-	static HasFaces = function() {
-		return array_length(mFaces) > 0;
-	}
-	
-	/**
-	 * Checks whether the mesh contains normals.
-	 * @return {Bool} True if the mesh has normals, false otherwise
-	 */
-	static HasNormals = function() {
-		return array_length(mmNormalsFaces) > 0;
-	}
-	
-	/**
-	 * Checks whether the mesh contains vertex positions.
-	 * @return {Bool} True if the mesh has positions, false otherwise
-	 */
-	static HasPositions = function() {
-		return array_length(mVertices) > 0;
-	}
-	
-	/**
-	 * Checks whether the mesh contains tangents and bitangents.
-	 * @return {Bool} True if the mesh has tangents and bitangents, false otherwise
-	 */
-	static HasTangentsAndBitangents = function() {
-		return array_length(mTangents) > 0;
-	}
-	
-	
 	
 	/// @ignore
-	static __read_bound = function() {
+	static __read_bound = function() {		
 		ASSIMP_GetMeshFacesNum()
 		
 		mName = ASSIMP_GetMeshName();
@@ -144,7 +101,7 @@ function aiMesh() constructor {
 			for (var _i = 0; _i < _face.mNumIndices; _i++) {
 				array_push(_face.mIndices, ASSIMP_GetMeshFaceVertexIndex(_f, _i))
 			}
-			mFaces[_f]= _face;
+			mFaces[_f] = _face;
 		}
 		
 		mNumVertices = ASSIMP_GetMeshVerticesNum();
@@ -228,17 +185,18 @@ function aiMesh() constructor {
 		
 		var _mNumColorChannels = ASSIMP_GetMeshColorChannelsNum();
 			for (var _ch = 0; _ch < _mNumColorChannels; _ch++) {
-				var _color_ch = array_create(_mNumColorChannels, 0);	//Preallocation
+				var _color_ch = new aiColorChannel();
+				var _colors = array_create(mNumVertices, 0);	//Preallocation
 				for (var _i = 0; _i < mNumVertices; _i++) {
-					_color_ch[_i] = new aiColor4D(
+					_colors[_i] = new aiColor4D(
 						ASSIMP_GetMeshVertexColorR(_i, _ch),
 						ASSIMP_GetMeshVertexColorG(_i, _ch),
 						ASSIMP_GetMeshVertexColorB(_i, _ch),
 						ASSIMP_GetMeshVertexAlpha(_i, _ch)
 					);
-				
 				}
-				array_push(mColors, _color_ch);
+				_color_ch.mColors = _colors;
+				array_push(mColorChannels, _color_ch);
 			}
 		
 		var _numUVChannels = ASSIMP_GetMeshUVChannelsNum();
@@ -246,7 +204,7 @@ function aiMesh() constructor {
 				var _uv_ch = new aiUVChannel();
 				_uv_ch.mName = ASSIMP_GetMeshTextureCoordsName(_ch);
 				_uv_ch.mNumComponents = ASSIMP_GetMeshNumUVComponents(_ch);
-				var _tex_coords = array_create(_numUVChannels, 0);	//Preallocation
+				var _tex_coords = array_create(mNumVertices, 0);	//Preallocation
 				for (var _i = 0; _i < mNumVertices; _i++) {
 					_tex_coords[_i] = new aiVector3D(
 						ASSIMP_GetMeshTexCoordU(_i, _ch),
@@ -306,9 +264,10 @@ function aiMesh() constructor {
 				_mNumColorChannels = ASSIMP_GetMeshColorChannelsNum();
 					for (var _ch = 0; _ch < _mNumColorChannels; _ch++) {
 						if (ASSIMP_GetMeshAnimMeshHasColors(_i, _ch)) {
-							var _color_ch = array_create(_mNumColorChannels, 0);	//Preallocation
+							var _color_ch = new aiColorChannel();
+							var _colors = array_create(mNumVertices, 0);	//Preallocation
 							for (var _j = 0; _j < mNumVertices; _j++) {
-								_color_ch[_i] = new aiColor4D(
+								_colors[_i] = new aiColor4D(
 									ASSIMP_GetMeshAnimMeshVertexColorR(_i, _ch, _j),
 									ASSIMP_GetMeshAnimMeshVertexColorG(_i, _ch, _j),
 									ASSIMP_GetMeshAnimMeshVertexColorB(_i, _ch, _j),
@@ -316,7 +275,8 @@ function aiMesh() constructor {
 								);
 				
 							}
-							array_push(_anim_mesh.mColors, _color_ch);
+							_color_ch.mColors = _colors;
+							array_push(_anim_mesh.mColorChannels, _color_ch);
 						}
 					}
 		
@@ -326,7 +286,7 @@ function aiMesh() constructor {
 							var _uv_ch = new aiUVChannel();
 							_uv_ch.mName = ASSIMP_GetMeshTextureCoordsName(_ch);
 							_uv_ch.mNumComponents = ASSIMP_GetMeshNumUVComponents(_ch);
-							var _tex_coords = array_create(_numUVChannels, 0);	//Preallocation
+							var _tex_coords = array_create(mNumVertices, 0);	//Preallocation
 							for (var _j = 0; _j < mNumVertices; _j++) {
 								_tex_coords[_i] = new aiVector3D(
 									ASSIMP_GetMeshAnimMeshTexCoordU(_i, _ch, _j),
