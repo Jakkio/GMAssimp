@@ -20,7 +20,7 @@ function aiImporter() constructor {
 	if (!_initialized) {
 		_initialized = true;
 		
-		_dll_working = ASSIMP_IsWorking();
+		_dll_working = ASSIMP_IsWorking() == 1;
 		if (_dll_working) {
 			var _importer = ASSIMP_CreateImporter();
 			ASSIMP_BindImporter(_importer);
@@ -82,7 +82,6 @@ function aiImporter() constructor {
 	 * @returns	{Struct.aiScene}
 	 */
 	static ReadFile = function(_pFile, _pFlags) {
-		
 		if (_dll_working) {
 			var _importer = ASSIMP_CreateImporter();
 			ASSIMP_BindImporter(_importer);

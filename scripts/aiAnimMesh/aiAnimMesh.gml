@@ -17,7 +17,7 @@ function aiAnimMesh() constructor {
 	mName = "";
 	
 	/**
-	 * Weight of the AnimMesh.
+	 * Default weight of the AnimMesh when no key is assigned.
 	 */
 	mWeight = 0;
 	

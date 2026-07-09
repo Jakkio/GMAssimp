@@ -5,7 +5,7 @@ _filename = "BoxTextured.glb";
 
 
 importer = new aiImporter();
-scene = importer.ReadFile(	working_directory + "/" + _filename,
+scene = importer.ReadFile(	working_directory + _filename,
 							aiProcess.CONVERT_TO_LEFT_HANDED |
 							aiProcess.TARGET_REALTIME_MAX_QUALITY |
 							aiProcess.SPLIT_BONE_COUNT |
@@ -14,3 +14,4 @@ scene = importer.ReadFile(	working_directory + "/" + _filename,
 							aiProcess.VALIDATE_DATA_STRUCTURE |
 							aiProcess.GEN_BOUNDING_BOXES
 							);
+
