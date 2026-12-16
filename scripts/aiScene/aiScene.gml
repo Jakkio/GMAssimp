@@ -36,7 +36,6 @@ function aiScene() constructor {
 	/// @ignore
 	static __read_bound = function() {
 		mName = ASSIMP_GetSceneName();
-		
 		var _num_textures = ASSIMP_GetTexturesNum();
 		for (var _i = 0; _i < _num_textures; _i++) {
 			mTextures[_i] = new aiTexture();

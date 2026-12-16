@@ -149,5 +149,7 @@ function aiImporter() constructor {
 				_tex.__load_compressed_data();
 			}
 		}
+		
+		return _scene;
 	}
 }

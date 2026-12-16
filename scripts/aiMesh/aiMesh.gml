@@ -174,7 +174,7 @@ function aiMesh() constructor {
 				var _mNumWeights = ASSIMP_GetBoneNumWeights();
 				_bone.mWeights = array_create(_mNumWeights, 0);
 				for (var _w = 0; _w < _mNumWeights; _w++) {
-					mWeights[_w] = new aiVertexWeight(
+					_bone.mWeights[_w] = new aiVertexWeight(
 						ASSIMP_GetBoneVertexIndex(_w),
 						ASSIMP_GetBoneVertexWeight(_w)
 					);
